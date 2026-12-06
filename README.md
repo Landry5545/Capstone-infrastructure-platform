@@ -93,7 +93,7 @@ capstone-infrastructure-platform/
 | Day 12 | 🟢 | CI/CD extension (self-hosted GitHub Actions runner) | [`audit/day12-incident-disk-corruption-and-cicd-recovery.md`](./audit/day12-incident-disk-corruption-and-cicd-recovery.md) |
 | Day 13 | 🟢 | Backup/restore validation: Wiki.js PostgreSQL drill | [`audit/day13-backup-restore-validation.md`](./audit/day13-backup-restore-validation.md) |
 | Days 13-14 | 🟢 | Architecture documentation | [`docs/`](./docs/) |
-| Days 15-16 | 🟡 | Final report and presentation drafted, final review in progress | [`docs/capstone-report.pdf`](./docs/capstone-report.pdf), [`docs/capstone-presentation.pdf`](./docs/capstone-presentation.pdf) |
+| Days 15-16 | 🟢 | Final report and presentation drafted, final review in progress | [`docs/capstone-report.pdf`](./docs/capstone-report.pdf), [`docs/capstone-presentation.pdf`](./docs/capstone-presentation.pdf) |
 
 **Not yet drilled:** Snipe-IT MariaDB restore and VirtualBox snapshot restore.
 
