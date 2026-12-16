@@ -10,7 +10,7 @@ This project builds an automated infrastructure capable of deploying, securing, 
 
 ## Foundation — Prior Projects
 
-This platform builds on nine sequential lab projects, each in its own repository:
+This platform builds on nine sequential lab projects, kept in six repositories (`monitoring-stack` holds projects 5, 6 and 9, and `ansible-lab` holds projects 7 and 8):
 
 | # | Project | Repo |
 |---|---|---|
@@ -48,7 +48,9 @@ All nine were re-verified from a fresh state as part of this capstone's Day 1 au
 - **Snipe-IT** — IT asset management
 - **Uptime Kuma** — external service monitoring
 
-All three services will be deployed behind the existing Nginx reverse proxy, resolvable via internal BIND9 DNS entries, integrated into the existing Prometheus/Grafana/Loki monitoring stack, provisioned via Ansible, and deployed through the existing GitHub Actions CI/CD pipeline.
+All three services are deployed behind the existing Nginx reverse proxy, resolvable through internal BIND9 DNS entries, integrated into the Prometheus/Grafana/Loki monitoring stack, provisioned with Ansible and deployed through a GitHub Actions CI/CD pipeline.
+
+The Ansible playbook (`capstone-services.yml`), the Nginx and BIND9 files and the deployment workflow live in [`ansible-lab`](https://github.com/Landry5545/ansible-lab). The service definitions (`docker-compose.yml`) live in this repository.
 
 ## Technology Stack
 
@@ -67,13 +69,30 @@ All three services will be deployed behind the existing Nginx reverse proxy, res
 ## Repository Structure
 
 ```
-capstone-infrastructure-platform/
-├── audit/            # Infrastructure audit findings (Day 1+)
-├── ansible/           # Consolidated playbooks for new services
-├── docker-compose/    # Compose files for Wiki.js, Snipe-IT, Uptime Kuma
-├── docs/              # Architecture diagrams, troubleshooting guide
-└── .github/workflows/ # CI/CD pipeline for new services
+Capstone-infrastructure-platform/
+├── audit/                          # Daily findings, incident write-ups and decision records
+├── docs/                           # Reports, guides and architecture diagrams
+│   ├── installation-guide.md
+│   ├── administrator-guide.md
+│   ├── troubleshooting-guide.md
+│   ├── capstone-report.pdf
+│   ├── capstone-presentation.pdf
+│   └── *.png / *.svg               # Network, platform and server-vm diagrams
+├── docker-compose.yml              # Wiki.js, Snipe-IT and Uptime Kuma
+├── .env.example                    # Variable names only; real values are never committed
+├── freeipa-vm-provisioning.md      # FreeIPA VM build notes
+├── identity-management-decision.md # Why FreeIPA was chosen
+└── LICENSE
 ```
+
+Automation lives in [`ansible-lab`](https://github.com/Landry5545/ansible-lab) (playbooks, CI/CD workflow) and monitoring in [`monitoring-stack`](https://github.com/Landry5545/monitoring-stack).
+
+## Documentation
+
+- [Installation guide](./docs/installation-guide.md)
+- [Administrator guide](./docs/administrator-guide.md)
+- [Troubleshooting guide](./docs/troubleshooting-guide.md)
+- [Final report (PDF)](./docs/capstone-report.pdf) and [presentation (PDF)](./docs/capstone-presentation.pdf)
 
 ## Scope
 
@@ -93,7 +112,7 @@ capstone-infrastructure-platform/
 | Day 12 | 🟢 | CI/CD extension (self-hosted GitHub Actions runner) | [`audit/day12-incident-disk-corruption-and-cicd-recovery.md`](./audit/day12-incident-disk-corruption-and-cicd-recovery.md) |
 | Day 13 | 🟢 | Backup/restore validation: Wiki.js PostgreSQL drill | [`audit/day13-backup-restore-validation.md`](./audit/day13-backup-restore-validation.md) |
 | Days 13-14 | 🟢 | Architecture documentation | [`docs/`](./docs/) |
-| Days 15-16 | 🟢 | Final report and presentation drafted, final review in progress | [`docs/capstone-report.pdf`](./docs/capstone-report.pdf), [`docs/capstone-presentation.pdf`](./docs/capstone-presentation.pdf) |
+| Days 15-16 | 🟢 | Final report and presentation | [`docs/capstone-report.pdf`](./docs/capstone-report.pdf), [`docs/capstone-presentation.pdf`](./docs/capstone-presentation.pdf) |
 
 **Not yet drilled:** Snipe-IT MariaDB restore and VirtualBox snapshot restore.
 
